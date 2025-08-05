@@ -1,0 +1,99 @@
+﻿@model SiteTester.Models.SecurityResultsViewModel;
+@{
+    Layout = null;
+    var count = 0;
+}
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Security Results</title>
+    <style>
+        /* Add this CSS to your site's stylesheet or in a style tag within the HTML file */
+
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 20px;
+            padding: 20px;
+            background-color: #f8f8f8;
+        }
+
+        h2 {
+            color: #333;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+
+        td a {
+            display: inline-block;
+            padding: 5px 10px;
+            text-decoration: none;
+            background-color: #428bca;
+            color: #ffffff;
+            border-radius: 4px;
+        }
+
+            td a:hover {
+                background-color: #3071a9;
+            }
+
+    </style>
+</head>
+<body>
+    <h2>Security Results for @Model.Site.SiteUrl</h2>
+
+    @if (Model.AlertModels != null && Model.AlertModels.Any())
+    {
+        <table>
+            <thead>
+                <tr>
+                    <th>Alert</th>
+                    <th>Description</th>
+                    <th>Risk</th>
+                    <th>Name</th>
+                    <th>Details</th>
+                    <!-- Add more headers based on additional properties in AlertModel -->
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var alert in Model.AlertModels)
+                {
+                   
+                    <tr>
+                        <td>@alert.Alert</td>
+                        <td>@alert.Description</td>
+                        <td>@alert.Risk</td>
+                        <td>@alert.Name</td>
+                        <!--<td>@alert.Solution</td>-->
+                        <td><a class="btn btn-warning" asp-action="GetDetails" asp-route-id="@count">Details</a></td>
+                        <!-- Add more cells based on additional properties in AlertModel -->
+                    </tr>
+
+                    count++;
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <p>No alerts found.</p>
+    }
+
+    <a asp-action="TestSite" class="text-center text-danger">BackToHome</a>
+</body>
+</html>

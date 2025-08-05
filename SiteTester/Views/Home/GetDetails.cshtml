@@ -1,0 +1,130 @@
+﻿<!-- Views/Alerts/Details.cshtml -->
+@model AlertModel
+
+@{
+    ViewData["Title"] = "Alert Details";
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Security Results</title>
+    <style>
+        /* Add this CSS to your site's stylesheet or in a style tag within the HTML file */
+
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 20px;
+            padding: 20px;
+            background-color: #f8f8f8;
+        }
+
+        h2 {
+            color: #333;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+
+        td a {
+            display: inline-block;
+            padding: 5px 10px;
+            text-decoration: none;
+            background-color: #428bca;
+            color: #ffffff;
+            border-radius: 4px;
+        }
+
+            td a:hover {
+                background-color: #3071a9;
+            }
+
+    </style>
+</head>
+<body>
+    <a asp-action="TestSite" class="text-center text-danger">BackToHome</a>
+</body>
+</html>
+
+<h2>Alert Details</h2>
+
+<div class="table-responsive">
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Source ID</th>
+                <td>@Model.SourceId</td>
+            </tr>
+            <tr>
+                <th>Other</th>
+                <td>@Model.Other</td>
+            </tr>
+            <tr>
+                <th>Method</th>
+                <td>@Model.Method</td>
+            </tr>
+            <tr>
+                <th>Evidence</th>
+                <td>@Model.Evidence</td>
+            </tr>
+            <tr>
+                <th>Plugin ID</th>
+                <td>@Model.PluginId</td>
+            </tr>
+            <tr>
+                <th>CWE ID</th>
+                <td>@Model.CweId</td>
+            </tr>
+            <tr>
+                <th>Confidence</th>
+                <td>@Model.Confidence</td>
+            </tr>
+            <tr>
+                <th>WASC ID</th>
+                <td>@Model.WascId</td>
+            </tr>
+            <tr>
+                <th>Description</th>
+                <td>@Model.Description</td>
+            </tr>
+            <tr>
+                <th>Message ID</th>
+                <td>@Model.MessageId</td>
+            </tr>
+            <tr>
+                <th>Input Vector</th>
+                <td>@Model.InputVector</td>
+            </tr>
+            <tr>
+                <th>URL</th>
+                <td>@Model.Url</td>
+            </tr>
+            <!-- Add more properties as needed -->
+            <tr>
+                <th>Risk</th>
+                <td>@Model.Risk</td>
+            </tr>
+            <tr>
+                <th>Alert Reference</th>
+                <td>@Model.AlertRef</td>
+            </tr>
+            <tr>
+                <th>Soulution</th>
+                <td>@Model.Solution</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
